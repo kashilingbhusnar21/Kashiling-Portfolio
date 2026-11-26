@@ -69,11 +69,11 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
 // 4. Dynamic Subtitle Typing Effect
 const typingTextEl = document.getElementById('typing-text');
 const titles = [
-    'Java 17 & Spring Boot 3 Specialist',
-    'Distributed Systems & Microservices',
-    'Multi-Tenant SaaS Cloud Architect',
-    'Low-Latency Pipelines (Docker & RabbitMQ)',
-    'High-Concurrency Systems Engineer'
+    'Java 17 & Spring Boot 3 Backend Engineer',
+    'Multi-Tenant SaaS & AWS Cloud Architect',
+    '100K-Req JMeter Benchmarked Systems',
+    'Microservices (Docker, RabbitMQ & SSE)',
+    'Production-Grade REST APIs & Caching'
 ];
 
 let titleIndex = 0;
@@ -116,44 +116,49 @@ const terminalInput = document.getElementById('terminal-input');
 const terminalCommands = {
     help: () => [
         { type: 'comment', text: 'Available commands:' },
-        { type: 'out', text: '  • jmeter    : Run Apache JMeter 5,000-collector stress test' },
-        { type: 'out', text: '  • health    : Query microservice cluster health status' },
-        { type: 'out', text: '  • stack     : Print architecture config payload' },
+        { type: 'out', text: '  • jmeter    : Show 3-tier Apache JMeter AWS benchmark results' },
+        { type: 'out', text: '  • apis      : List core production REST APIs & guarantees' },
+        { type: 'out', text: '  • health    : Query microservice & AWS cluster health' },
+        { type: 'out', text: '  • stack     : Print backend architecture config payload' },
         { type: 'out', text: '  • projects  : List deployed flagship platforms' },
         { type: 'out', text: '  • clear     : Clear terminal buffer' }
     ],
     jmeter: () => [
-        { type: 'comment', text: '[INFO] Initializing Apache JMeter 5.5 Stress Test Engine...' },
-        { type: 'sys', text: 'Target: AWS ELB -> EC2 (DairyAI Nexus Cluster)' },
-        { type: 'sys', text: 'Config: ThreadGroup=5,000 concurrent collectors | Ramp-up=15s' },
-        { type: 'out', text: 'Sending 16,000 HTTP POST /api/v1/telemetry/ingest payloads...' },
-        { type: 'out', text: '>>> Requests: 16,000 | Passed: 16,000 | Failed: 0' },
-        { type: 'sys', text: '>>> Latency: Min=12ms | P95=44.2ms | Max=49.8ms' },
-        { type: 'comment', text: '>>> Throughput: 44.4 req/sec | Error Rate: 0.00%' },
-        { type: 'out', text: 'Status: [TEST_SUITE_PASSED] ✅ Production SLA validated under 50ms.' }
+        { type: 'comment', text: '[INFO] Apache JMeter 5.6.3 Multi-AZ AWS Load Suite (ALB + ASG + RDS + Redis)' },
+        { type: 'out', text: '  Test 1 (300 Users Mixed 3 GET + 1 POST): 34,492 reqs | 140.2/s | 0.00% error' },
+        { type: 'out', text: '  Test 2 (5,000 Users Cached Reads):       20,000 reqs | 10ms avg | 0.00% error' },
+        { type: 'out', text: '  Test 3 (5,000 Users 15s Burst, 83s):    100,000 reqs | 1,395.2/s peak | 8.27% cold-start' },
+        { type: 'sys', text: 'Raw HTML Reports -> https://kashilingbhusnar21.github.io/SmartDairy-Multi-tenant-System-/' }
+    ],
+    apis: () => [
+        { type: 'comment', text: '[API CONTRACT] DairyAI Nexus & CodeArena Core Endpoints:' },
+        { type: 'out', text: '  POST /api/milk-collections  -> ACID write + duplicate-pour idempotency (JWT / Device-Key)' },
+        { type: 'out', text: '  GET  /api/pricing-settings  -> Redis cached rate-chart read (10ms avg @ 5K users)' },
+        { type: 'out', text: '  POST /api/ai/chat           -> Trilingual Spring AI (Groq) assistant (EN/HI/MR)' },
+        { type: 'out', text: '  GET  /actuator/health       -> AWS ALB Target Group health probe (200 OK)' },
+        { type: 'out', text: '  POST /api/submissions       -> RabbitMQ async code eval + SSE verdict stream' }
     ],
     health: () => [
         { type: 'comment', text: '[GET] /actuator/health HTTP/1.1' },
-        { type: 'out', text: '  • Gateway NGINX      : UP (SSL Terminated, Reverse Proxy to Vercel)' },
-        { type: 'out', text: '  • RabbitMQ Queue     : UP (0 backlog, SSE Workers Active)' },
-        { type: 'out', text: '  • Redis Cache Pool   : UP (Hit Ratio: 98.4%)' },
-        { type: 'out', text: '  • MySQL Master/Read  : UP (Row-Level Isolation ACTIVE)' },
-        { type: 'out', text: '  • Docker Sandbox     : UP (Warm Containers: 8 ready, pids-limit=50)' },
+        { type: 'out', text: '  • Edge NGINX         : UP (SSL Terminated, Rate Limiting 429 Active)' },
+        { type: 'out', text: '  • AWS ALB & ASG      : UP (Multi-AZ Target Group, CPU 50% Policy)' },
+        { type: 'out', text: '  • Redis Cache Pool   : UP (10ms avg cached pricing reads)' },
+        { type: 'out', text: '  • MySQL 8.4 (RDS)    : UP (Row-Level Tenant Isolation ACTIVE)' },
+        { type: 'out', text: '  • RabbitMQ + Docker  : UP (CodeArena Warm Containers Ready, pids-limit=50)' },
         { type: 'sys', text: 'Overall Health: GREEN / 200 OK' }
     ],
     stack: () => [
         { type: 'comment', text: '{' },
         { type: 'out', text: '  "runtime": "Java 17 LTS",' },
-        { type: 'out', text: '  "framework": "Spring Boot 3.2.x",' },
-        { type: 'out', text: '  "security": ["Spring Security", "Stateless JWT", "RBAC"],' },
+        { type: 'out', text: '  "framework": "Spring Boot 3 + Spring Security + Spring AI (Groq)",' },
         { type: 'out', text: '  "messaging": "RabbitMQ + SSE (Server-Sent Events)",' },
-        { type: 'out', text: '  "cloud": ["AWS EC2", "ELB", "ASG", "S3", "NGINX"],' },
-        { type: 'out', text: '  "databases": ["MySQL 8.0", "Redis 7.x"],' },
-        { type: 'out', text: '  "verification": ["JUnit 5", "Mockito", "Apache JMeter"]' },
+        { type: 'out', text: '  "cloud": ["AWS EC2", "ALB", "Auto Scaling", "RDS", "S3", "NGINX"],' },
+        { type: 'out', text: '  "databases": ["MySQL 8.4", "Redis"],' },
+        { type: 'out', text: '  "testing": ["JUnit 5 (83 tests)", "Mockito", "Apache JMeter"]' },
         { type: 'comment', text: '}' }
     ],
     projects: () => [
-        { type: 'out', text: '1. DairyAI Nexus (Multi-Tenant Dairy ERP & IoT Platform) -> LIVE' },
+        { type: 'out', text: '1. DairyAI Nexus (Multi-Tenant Dairy ERP & Cloud Telemetry) -> LIVE' },
         { type: 'out', text: '2. CodeArena (Microservices Sandbox Execution Platform) -> READY' }
     ]
 };
@@ -373,7 +378,7 @@ const animatedObserver = new IntersectionObserver((entries) => {
 }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
 
 document.querySelectorAll(
-    '.project-detailed-card, .skill-category-card, .timeline-card, .achieve-card, .stat-item, .highlight-chip'
+    '.project-detailed-card, .skill-category-card, .timeline-card, .achieve-card, .stat-item, .highlight-chip, .eng-card'
 ).forEach((el, index) => {
     el.style.opacity = '0';
     el.style.transform = 'translateY(22px)';
