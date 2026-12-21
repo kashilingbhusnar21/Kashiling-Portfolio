@@ -69,11 +69,11 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
 // 4. Dynamic Subtitle Typing Effect
 const typingTextEl = document.getElementById('typing-text');
 const titles = [
-    'Java 17 & Spring Boot 3 Backend Engineer',
-    'Multi-Tenant SaaS & AWS Cloud Architect',
+    'Java 17 & Spring Boot Backend Engineer',
+    'AWS Multi-Tenant SaaS & Terraform IaC',
     '100K-Req JMeter Benchmarked Systems',
-    'Microservices (Docker, RabbitMQ & SSE)',
-    'Production-Grade REST APIs & Caching'
+    'RabbitMQ + DooD Docker Warm Sandboxes',
+    'GitHub Actions CI/CD & Production APIs'
 ];
 
 let titleIndex = 0;
@@ -118,48 +118,65 @@ const terminalCommands = {
         { type: 'comment', text: 'Available commands:' },
         { type: 'out', text: '  • jmeter    : Show 3-tier Apache JMeter AWS benchmark results' },
         { type: 'out', text: '  • apis      : List core production REST APIs & guarantees' },
+        { type: 'out', text: '  • terraform : Show CodeArena 14-resource AWS VPC layout' },
+        { type: 'out', text: '  • cicd      : Show GitHub Actions CI/CD deployment pipelines' },
         { type: 'out', text: '  • health    : Query microservice & AWS cluster health' },
         { type: 'out', text: '  • stack     : Print backend architecture config payload' },
         { type: 'out', text: '  • projects  : List deployed flagship platforms' },
         { type: 'out', text: '  • clear     : Clear terminal buffer' }
     ],
     jmeter: () => [
-        { type: 'comment', text: '[INFO] Apache JMeter 5.6.3 Multi-AZ AWS Load Suite (ALB + ASG + RDS + Redis)' },
+        { type: 'comment', text: '[INFO] Apache JMeter CLI 3-AZ AWS Suite (ALB + ASG t3.small + RDS MySQL 8.4 + Redis)' },
         { type: 'out', text: '  Test 1 (300 Users Mixed 3 GET + 1 POST): 34,492 reqs | 140.2/s | 0.00% error' },
-        { type: 'out', text: '  Test 2 (5,000 Users Cached Reads):       20,000 reqs | 10ms avg | 0.00% error' },
-        { type: 'out', text: '  Test 3 (5,000 Users 15s Burst, 83s):    100,000 reqs | 1,395.2/s peak | 8.27% cold-start' },
+        { type: 'out', text: '  Test 2 (5,000 Users Redis Reads):        20,000 reqs | 16ms P95 / 38ms P99 | 0.00% error' },
+        { type: 'out', text: '  Test 3 (100K-Req 15s Burst):            100,000 reqs | 1,212/s | 8.27% (504/500/502 cold-start)' },
         { type: 'sys', text: 'Raw HTML Reports -> https://kashilingbhusnar21.github.io/SmartDairy-Multi-tenant-System-/' }
     ],
     apis: () => [
         { type: 'comment', text: '[API CONTRACT] DairyAI Nexus & CodeArena Core Endpoints:' },
-        { type: 'out', text: '  POST /api/milk-collections  -> ACID write + duplicate-pour idempotency (JWT / Device-Key)' },
-        { type: 'out', text: '  GET  /api/pricing-settings  -> Redis cached rate-chart read (10ms avg @ 5K users)' },
-        { type: 'out', text: '  POST /api/ai/chat           -> Trilingual Spring AI (Groq) assistant (EN/HI/MR)' },
-        { type: 'out', text: '  GET  /actuator/health       -> AWS ALB Target Group health probe (200 OK)' },
-        { type: 'out', text: '  POST /api/submissions       -> RabbitMQ async code eval + SSE verdict stream' }
+        { type: 'out', text: '  POST /api/milk-collections  -> @Transactional FOR UPDATE + BigDecimal + UNIQUE idempotency' },
+        { type: 'out', text: '  GET  /api/pricing-settings  -> Redis cached rate-chart read (16ms P95 / 38ms P99 @ 5K users)' },
+        { type: 'out', text: '  POST /api/ai/chat           -> Trilingual Spring AI ChatClient (Groq) + prompt guardrails' },
+        { type: 'out', text: '  GET  /api/code/stream/{id}  -> Unbuffered NGINX SSE verdict stream (polling fallback)' },
+        { type: 'out', text: '  GET  /actuator/health       -> ALB Target Group & CI/CD deploy health probe (200 OK)' }
+    ],
+    terraform: () => [
+        { type: 'comment', text: '[TERRAFORM] CodeArena 2-Node AWS Infrastructure (eu-north-1):' },
+        { type: 'out', text: '  • Resources   : 14 AWS resources (VPC 10.0.0.0/16, 2 subnets, IGW, RT, 2 SGs, IAM, 2 EC2s)' },
+        { type: 'out', text: '  • Compute     : 2 x t3.small Ubuntu 22.04 EC2s with user_data Docker bootstrap' },
+        { type: 'out', text: '  • Security    : Port 5672 SG-chained (Worker SG -> Core SG); Worker blocks public app ports' },
+        { type: 'out', text: '  • IAM         : Least-privilege S3 Instance Profile (code-executor-kashiling-21)' },
+        { type: 'sys', text: 'Edge: NGINX + Lets Encrypt SSL (443) -> codearena-kashiling.duckdns.org' }
+    ],
+    cicd: () => [
+        { type: 'comment', text: '[GITHUB ACTIONS] Automated Build, Verification & Deployment Pipelines:' },
+        { type: 'out', text: '  DairyAI   : 85 JUnit 5/Mockito tests -> EC2 systemd deploy + JAR backup + /actuator/health rollback' },
+        { type: 'out', text: '  CodeArena : Matrix mvn test-compile -> Docker Hub SHA tags (kashiling21/*) -> SSH deploy + prune' },
+        { type: 'sys', text: 'CodeArena Frontend: https://code-execution-platform-puce.vercel.app (vercel.json rewrites)' }
     ],
     health: () => [
         { type: 'comment', text: '[GET] /actuator/health HTTP/1.1' },
-        { type: 'out', text: '  • Edge NGINX         : UP (SSL Terminated, Rate Limiting 429 Active)' },
-        { type: 'out', text: '  • AWS ALB & ASG      : UP (Multi-AZ Target Group, CPU 50% Policy)' },
-        { type: 'out', text: '  • Redis Cache Pool   : UP (10ms avg cached pricing reads)' },
-        { type: 'out', text: '  • MySQL 8.4 (RDS)    : UP (Row-Level Tenant Isolation ACTIVE)' },
-        { type: 'out', text: '  • RabbitMQ + Docker  : UP (CodeArena Warm Containers Ready, pids-limit=50)' },
-        { type: 'sys', text: 'Overall Health: GREEN / 200 OK' }
+        { type: 'out', text: '  • DairyAI NGINX/ALB  : UP (SSL Terminated, Rate Limiting 429, 3-AZ ASG)' },
+        { type: 'out', text: '  • RDS MySQL 8.4/Redis: UP (FOR UPDATE locks, 16ms P95 cached reads)' },
+        { type: 'out', text: '  • CodeArena NGINX SSL: UP (codearena-kashiling.duckdns.org, SSE proxy_buffering off)' },
+        { type: 'out', text: '  • RabbitMQ + DLX/DLQ : UP (code.submission.queue & code.result.queue)' },
+        { type: 'out', text: '  • DooD Warm Sandboxes: UP (6 containers: 2x Java 17, Python 3.10, GCC · pids-limit=50)' },
+        { type: 'sys', text: 'Overall Status: VERIFIED / 200 OK' }
     ],
     stack: () => [
         { type: 'comment', text: '{' },
         { type: 'out', text: '  "runtime": "Java 17 LTS",' },
-        { type: 'out', text: '  "framework": "Spring Boot 3 + Spring Security + Spring AI (Groq)",' },
-        { type: 'out', text: '  "messaging": "RabbitMQ + SSE (Server-Sent Events)",' },
-        { type: 'out', text: '  "cloud": ["AWS EC2", "ALB", "Auto Scaling", "RDS", "S3", "NGINX"],' },
-        { type: 'out', text: '  "databases": ["MySQL 8.4", "Redis"],' },
-        { type: 'out', text: '  "testing": ["JUnit 5 (83 tests)", "Mockito", "Apache JMeter"]' },
+        { type: 'out', text: '  "frameworks": ["Spring Boot 3.3.5 (DairyAI)", "Spring Boot 4.1.1 (CodeArena)", "Spring AI"],' },
+        { type: 'out', text: '  "messaging": "RabbitMQ (manual acks, retries, DLX/DLQ) + SSE (polling fallback)",' },
+        { type: 'out', text: '  "infra": ["Terraform (14 AWS resources)", "Docker Multi-Stage & DooD", "NGINX SSL"],' },
+        { type: 'out', text: '  "aws": ["EC2", "ALB", "Auto Scaling", "RDS MySQL 8.4", "S3", "IAM"],' },
+        { type: 'out', text: '  "cicd": "GitHub Actions (SHA Docker Hub tags, systemd rollback, /actuator/health)",' },
+        { type: 'out', text: '  "testing": ["JUnit 5 (85 unit + 3 MySQL concurrency)", "Mockito", "Apache JMeter"]' },
         { type: 'comment', text: '}' }
     ],
     projects: () => [
-        { type: 'out', text: '1. DairyAI Nexus (Multi-Tenant Dairy ERP & Cloud Telemetry) -> LIVE' },
-        { type: 'out', text: '2. CodeArena (Microservices Sandbox Execution Platform) -> READY' }
+        { type: 'out', text: '1. DairyAI Nexus (SaaS Dairy ERP & Telemetry) -> https://dairy-ainexusfrontend.vercel.app' },
+        { type: 'out', text: '2. CodeArena (Distributed Code Sandbox)       -> https://code-execution-platform-puce.vercel.app' }
     ]
 };
 
